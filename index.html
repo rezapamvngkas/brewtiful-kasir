@@ -221,21 +221,25 @@ async function renderOrders() {
       <div class="total-text">Total: Rp ${o.total.toLocaleString('id-ID')}</div>
       <div class="pay-method">💳 ${o.payment_method || 'Belum dipilih'}</div>
       <div class="card-footer">
-        <button class="btn btn-approve" onclick="approveOrder('${o.id}','${o.trx_id}','${o.chat_id}','${o.payment_method}',${o.total}, ${JSON.stringify(o.items).split('"').join("'")}, '${o.table_id}')">✅ Approve</button>
+        <button class="btn btn-approve" onclick="approveOrder('${o.id}','${o.trx_id}','${o.chat_id}','${o.payment_method}',${o.total}, ${JSON.stringify(o.items).split('"').join("'")}, '${o.table_id}', ${o.discount||0}, '${o.promo_code||''}')">✅ Approve</button>
         <button class="btn btn-reject" onclick="rejectOrder('${o.id}','${o.trx_id}','${o.chat_id}')">❌ Reject</button>
       </div>
     </div>`;
   }).join('');
 }
 
-async function approveOrder(id, trxId, chatId, payMethod, total, items, tableId) {
+async function approveOrder(id, trxId, chatId, payMethod, total, items, tableId, discount, promoCode) {
   await db.from('orders').update({ status: 'done' }).eq('id', id);
-  const nota = `\`\`\`\n┌──────────────────────────────┐\n      ☕ BREWTIFUL DAYS        \n      @BrewtifulDaysBot        \n└──────────────────────────────┘\n📋 ${trxId}\n🕐 ${new Date().toLocaleString('id-ID')}\n──────────────────────────────\n💳 Pembayaran : ${payMethod||'Cash'}\n✅ LUNAS\n──────────────────────────────\nTOTAL   Rp ${Number(total).toLocaleString('id-ID')}\n──────────────────────────────\n📶 Free WiFi\n   Password: BrewtifulDays123\n\n     Terima kasih! 🙏\n\`\`\``;
+  const discountLine = discount > 0 ? `\nDiskon ${promoCode ? '('+promoCode+')' : ''}: -Rp ${Number(discount).toLocaleString('id-ID')}` : '';
+  const nota = `\`\`\`\n┌──────────────────────────────┐\n      ☕ BREWTIFUL DAYS        \n      @BrewtifulDaysBot        \n└──────────────────────────────┘\n📋 ${trxId}\n🕐 ${new Date().toLocaleString('id-ID')}\n──────────────────────────────\n💳 Pembayaran : ${payMethod||'Cash'}\n✅ LUNAS${discountLine}\n──────────────────────────────\nTOTAL   Rp ${Number(total).toLocaleString('id-ID')}\n──────────────────────────────\n📶 Free WiFi\n   Password: BrewtifulDays123\n\n     Terima kasih! 🙏\n\`\`\``;
   await sendToBot(chatId, nota);
+  if (promoCode) {
+    const { data: promo } = await db.from('promos').select('used_count').eq('code', promoCode).single();
+    if (promo) await db.from('promos').update({ used_count: promo.used_count + 1 }).eq('code', promoCode);
+  }
   showPrintDapur(trxId, tableId, items);
   renderOrders();
 }
-
 function showPrintDapur(trxId, tableId, items) {
   const itemLines = items.map(i => `  ${i.qty}x ${i.name}${i.option ? ' ('+i.option+')' : ''}`).join('\n');
   const content = `================================
@@ -279,7 +283,7 @@ async function renderHistory() {
   content.innerHTML = `
     <div class="section-title">🕐 History Order</div>
     <table class="history-table">
-      <thead><tr><th>Waktu</th><th>No. Nota</th><th>Meja</th><th>Total</th><th>Bayar</th><th>Status</th></tr></thead>
+      <thead><tr><th>Waktu</th><th>No. Nota</th><th>Meja</th><th>Subtotal</th><th>Diskon</th><th>Total</th><th>Bayar</th><th>Status</th></tr></thead>
       <tbody>
         ${orders.map(o => {
           const statusMap = { done: '<span class="badge badge-done">Selesai</span>', rejected: '<span class="badge badge-rejected">Ditolak</span>', pending: '<span class="badge badge-pending">Pending</span>', waiting_approval: '<span class="badge badge-waiting">Proses</span>', waiting_payment: '<span class="badge badge-waiting">Bayar</span>' };
@@ -287,6 +291,8 @@ async function renderHistory() {
             <td>${new Date(o.created_at).toLocaleString('id-ID')}</td>
             <td style="font-family:monospace;font-size:11px">${o.trx_id}</td>
             <td>${o.table_id}</td>
+            <td>Rp ${(o.total + (o.discount||0)).toLocaleString('id-ID')}</td>
+            <td>${o.discount > 0 ? '-Rp '+o.discount.toLocaleString('id-ID')+(o.promo_code ? ' ('+o.promo_code+')' : '') : '-'}</td>
             <td>Rp ${o.total.toLocaleString('id-ID')}</td>
             <td>${o.payment_method || '-'}</td>
             <td>${statusMap[o.status] || o.status}</td>
