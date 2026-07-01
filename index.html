@@ -40,40 +40,72 @@
     .btn-reject { background: #f8d7da; color: #721c24; }
     .btn-primary { background: #2c1a0e; color: #fff; }
     .btn-danger { background: #f8d7da; color: #721c24; }
-    .total-text { font-size: 14px; font-weight: 700; color: #b5541c; margin-bottom: 10px; }
+    .btn-warning { background: #fff3cd; color: #856404; }
+    .total-text { font-size: 14px; font-weight: 700; color: #b5541c; margin-bottom: 6px; }
     .pay-method { font-size: 12px; color: #555; margin-bottom: 8px; }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-    .menu-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .menu-card img { width: 100%; height: 100px; object-fit: cover; }
-    .menu-card-body { padding: 10px; }
-    .menu-card-body h3 { font-size: 13px; font-weight: 700; }
-    .menu-card-body .price { color: #b5541c; font-weight: 700; font-size: 13px; margin-top: 2px; }
-    .menu-card-actions { display: flex; gap: 6px; margin-top: 8px; }
-    .btn-sm { padding: 5px 10px; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .stock-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; margin-top: 4px; }
-    .stock-ok { background: #d4edda; color: #155724; }
-    .stock-low { background: #fff3cd; color: #856404; }
-    .stock-empty { background: #f8d7da; color: #721c24; }
     .form-group { margin-bottom: 14px; }
     .form-group label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
     .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #e0d6cc; border-radius: 10px; font-size: 13px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .section-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; margin-top: 8px; }
     .divider { border: none; border-top: 1px solid #e0d6cc; margin: 20px 0; }
+
+    /* MENU TABLE */
+    .menu-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .menu-table th { background: #2c1a0e; color: #fff; padding: 12px 14px; text-align: left; font-size: 13px; }
+    .menu-table td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid #f0ebe5; vertical-align: middle; }
+    .menu-table tr:last-child td { border-bottom: none; }
+    .menu-table tr:hover td { background: #faf7f4; }
+    .stock-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .stock-ok { background: #d4edda; color: #155724; }
+    .stock-low { background: #fff3cd; color: #856404; }
+    .stock-empty { background: #f8d7da; color: #721c24; }
+    .btn-sm { padding: 5px 10px; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; margin-right: 4px; }
+    .img-preview { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+    .upload-area { border: 2px dashed #e0d6cc; border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; font-size: 13px; color: #888; margin-bottom: 8px; }
+    .upload-area:hover { border-color: #2c1a0e; color: #2c1a0e; }
+
+    /* PROMO */
     .promo-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .promo-code { font-size: 16px; font-weight: 700; font-family: monospace; background: #f5f0eb; padding: 4px 10px; border-radius: 8px; }
     .promo-info { font-size: 12px; color: #888; margin-top: 4px; }
-    .empty { text-align: center; padding: 40px; color: #aaa; }
-    .empty .icon { font-size: 40px; margin-bottom: 10px; }
+
+    /* QR */
     .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-top: 16px; }
     .qr-item { background: #fff; border-radius: 14px; padding: 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
     .qr-item p { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
     .qr-item img { width: 120px; height: 120px; }
-    .qr-item a { display: block; margin-top: 8px; font-size: 12px; color: #2c1a0e; font-weight: 600; }
+    .qr-item a { display: block; margin-top: 8px; font-size: 12px; color: #2c1a0e; font-weight: 600; text-decoration: none; }
+
+    /* STATS */
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
     .stat-card { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
-    .stat-card .val { font-size: 22px; font-weight: 700; color: #b5541c; }
+    .stat-card .val { font-size: 20px; font-weight: 700; color: #b5541c; }
     .stat-card .lbl { font-size: 12px; color: #888; margin-top: 4px; }
+
+    /* HISTORY TABLE */
+    .history-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-size: 13px; }
+    .history-table th { background: #2c1a0e; color: #fff; padding: 12px 14px; text-align: left; }
+    .history-table td { padding: 10px 14px; border-bottom: 1px solid #f0ebe5; vertical-align: middle; }
+    .history-table tr:last-child td { border-bottom: none; }
+    .history-table tr:hover td { background: #faf7f4; }
+
+    /* PRINT DAPUR */
+    .print-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 300; align-items: center; justify-content: center; }
+    .print-modal.show { display: flex; }
+    .print-box { background: #fff; border-radius: 16px; padding: 24px; width: 320px; }
+    .print-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; text-align: center; }
+    .print-content { font-family: monospace; font-size: 13px; white-space: pre; background: #f5f5f5; padding: 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+    .print-actions { display: flex; gap: 8px; }
+
+    .empty { text-align: center; padding: 40px; color: #aaa; }
+    .empty .icon { font-size: 40px; margin-bottom: 10px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      .print-content, .print-content * { visibility: visible; }
+      .print-content { position: fixed; top: 0; left: 0; font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -91,11 +123,12 @@
 
 <div class="app" id="app">
   <div class="topbar">
-    <div><h1>☕ Brewtiful Days</h1><span id="kasir-nama">Kasir</span></div>
+    <div><h1>☕ Brewtiful Days</h1><span id="kasir-nama"></span></div>
     <button class="btn-logout" onclick="doLogout()">Keluar</button>
   </div>
   <div class="tabs">
     <div class="tab active" onclick="switchTab('orders')" id="tab-orders">📋 Orders</div>
+    <div class="tab" onclick="switchTab('history')" id="tab-history">🕐 History</div>
     <div class="tab" onclick="switchTab('menu')" id="tab-menu">🍽️ Menu</div>
     <div class="tab" onclick="switchTab('promo')" id="tab-promo">🎁 Promo</div>
     <div class="tab" onclick="switchTab('qr')" id="tab-qr">📲 QR Meja</div>
@@ -104,11 +137,24 @@
   <div class="content" id="main-content"></div>
 </div>
 
+<!-- PRINT MODAL -->
+<div class="print-modal" id="print-modal">
+  <div class="print-box">
+    <h3>🍳 Struk Dapur</h3>
+    <div class="print-content" id="print-content"></div>
+    <div class="print-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="window.print()">🖨️ Print</button>
+      <button class="btn btn-warning" style="flex:1" onclick="closePrint()">Tutup</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const SUPABASE_URL = 'https://uscnmensxkqbvfswdloa.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_YeQTKJ39AxMNcUSIzJOsOg_XsBYIn1T';
 const BOT_TOKEN = '8677216026:AAFlNWFtJMdXAw2BQMk08Tl2Z1k3V6gvFuU';
 const BOT_USERNAME = 'BrewtifulDaysBot';
+const BUCKET = 'menu-images';
 
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -149,15 +195,17 @@ function switchTab(tab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + tab).classList.add('active');
   if (tab === 'orders') renderOrders();
+  else if (tab === 'history') renderHistory();
   else if (tab === 'menu') renderMenu();
   else if (tab === 'promo') renderPromo();
   else if (tab === 'qr') renderQR();
   else if (tab === 'laporan') renderLaporan();
 }
 
+// ORDERS
 async function renderOrders() {
   const content = document.getElementById('main-content');
-  content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat orders...</p></div>';
+  content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat...</p></div>';
   const { data: orders } = await db.from('orders').select('*').in('status', ['pending','waiting_approval','waiting_payment']).order('created_at', { ascending: false });
   if (!orders || orders.length === 0) { content.innerHTML = '<div class="empty"><div class="icon">✅</div><p>Tidak ada order masuk.</p></div>'; return; }
   content.innerHTML = `<div class="section-title">📋 Order Masuk (${orders.length})</div>` + orders.map(o => {
@@ -173,18 +221,40 @@ async function renderOrders() {
       <div class="total-text">Total: Rp ${o.total.toLocaleString('id-ID')}</div>
       <div class="pay-method">💳 ${o.payment_method || 'Belum dipilih'}</div>
       <div class="card-footer">
-        <button class="btn btn-approve" onclick="approveOrder('${o.id}','${o.trx_id}','${o.chat_id}','${o.payment_method}',${o.total})">✅ Approve</button>
+        <button class="btn btn-approve" onclick="approveOrder('${o.id}','${o.trx_id}','${o.chat_id}','${o.payment_method}',${o.total}, ${JSON.stringify(o.items).split('"').join("'")}, '${o.table_id}')">✅ Approve</button>
         <button class="btn btn-reject" onclick="rejectOrder('${o.id}','${o.trx_id}','${o.chat_id}')">❌ Reject</button>
       </div>
     </div>`;
   }).join('');
 }
 
-async function approveOrder(id, trxId, chatId, payMethod, total) {
+async function approveOrder(id, trxId, chatId, payMethod, total, items, tableId) {
   await db.from('orders').update({ status: 'done' }).eq('id', id);
   const nota = `\`\`\`\n┌──────────────────────────────┐\n      ☕ BREWTIFUL DAYS        \n      @BrewtifulDaysBot        \n└──────────────────────────────┘\n📋 ${trxId}\n🕐 ${new Date().toLocaleString('id-ID')}\n──────────────────────────────\n💳 Pembayaran : ${payMethod||'Cash'}\n✅ LUNAS\n──────────────────────────────\nTOTAL   Rp ${Number(total).toLocaleString('id-ID')}\n──────────────────────────────\n📶 Free WiFi\n   Password: BrewtifulDays123\n\n     Terima kasih! 🙏\n\`\`\``;
   await sendToBot(chatId, nota);
+  showPrintDapur(trxId, tableId, items);
   renderOrders();
+}
+
+function showPrintDapur(trxId, tableId, items) {
+  const itemLines = items.map(i => `  ${i.qty}x ${i.name}${i.option ? ' ('+i.option+')' : ''}`).join('\n');
+  const content = `================================
+    🍳 STRUK DAPUR
+================================
+No  : ${trxId}
+Meja: ${tableId}
+Waktu: ${new Date().toLocaleTimeString('id-ID')}
+--------------------------------
+${itemLines}
+================================
+        SEGERA DIPROSES
+================================`;
+  document.getElementById('print-content').textContent = content;
+  document.getElementById('print-modal').classList.add('show');
+}
+
+function closePrint() {
+  document.getElementById('print-modal').classList.remove('show');
 }
 
 async function rejectOrder(id, trxId, chatId) {
@@ -200,6 +270,33 @@ async function sendToBot(chatId, text) {
   });
 }
 
+// HISTORY
+async function renderHistory() {
+  const content = document.getElementById('main-content');
+  content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat history...</p></div>';
+  const { data: orders } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(100);
+  if (!orders || orders.length === 0) { content.innerHTML = '<div class="empty"><div class="icon">🕐</div><p>Belum ada history.</p></div>'; return; }
+  content.innerHTML = `
+    <div class="section-title">🕐 History Order</div>
+    <table class="history-table">
+      <thead><tr><th>Waktu</th><th>No. Nota</th><th>Meja</th><th>Total</th><th>Bayar</th><th>Status</th></tr></thead>
+      <tbody>
+        ${orders.map(o => {
+          const statusMap = { done: '<span class="badge badge-done">Selesai</span>', rejected: '<span class="badge badge-rejected">Ditolak</span>', pending: '<span class="badge badge-pending">Pending</span>', waiting_approval: '<span class="badge badge-waiting">Proses</span>', waiting_payment: '<span class="badge badge-waiting">Bayar</span>' };
+          return `<tr>
+            <td>${new Date(o.created_at).toLocaleString('id-ID')}</td>
+            <td style="font-family:monospace;font-size:11px">${o.trx_id}</td>
+            <td>${o.table_id}</td>
+            <td>Rp ${o.total.toLocaleString('id-ID')}</td>
+            <td>${o.payment_method || '-'}</td>
+            <td>${statusMap[o.status] || o.status}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+}
+
+// MENU
 async function renderMenu() {
   const content = document.getElementById('main-content');
   content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat menu...</p></div>';
@@ -215,32 +312,68 @@ async function renderMenu() {
       </div>
       <div class="form-row">
         <div class="form-group"><label>Harga (Rp)</label><input id="m-price" type="number" placeholder="25000"/></div>
-        <div class="form-group"><label>Stok</label><input id="m-stock" type="number" placeholder="10"/></div>
+        <div class="form-group"><label>Stok Awal</label><input id="m-stock" type="number" placeholder="10"/></div>
       </div>
       <div class="form-group"><label>Opsi (pisah koma, misal: Hot,Ice)</label><input id="m-opts" placeholder="Hot,Ice"/></div>
-      <div class="form-group"><label>URL Gambar</label><input id="m-img" placeholder="https://..."/></div>
+      <div class="form-group"><label>Foto Menu</label>
+        <div class="upload-area" onclick="document.getElementById('m-img-file').click()">📷 Klik untuk upload foto (otomatis dikonversi ke WebP)</div>
+        <input type="file" id="m-img-file" accept="image/*" style="display:none" onchange="previewImg(this)"/>
+        <img id="m-img-preview" style="display:none;width:80px;height:80px;object-fit:cover;border-radius:8px;margin-top:8px"/>
+      </div>
       <button class="btn btn-primary" onclick="addMenu()">➕ Tambah Menu</button>
     </div>
     <hr class="divider"/>
     <div class="section-title">🍽️ Daftar Menu (${menus.length})</div>
-    <div class="menu-grid">
-      ${menus.map(m => {
-        const sc = m.stock <= 0 ? 'stock-empty' : m.stock <= 3 ? 'stock-low' : 'stock-ok';
-        const st = m.stock <= 0 ? 'Habis' : m.stock <= 3 ? `Sisa ${m.stock}` : `Stok: ${m.stock}`;
-        return `<div class="menu-card">
-          <img src="${m.image_url || 'https://placehold.co/300x200/e0d6cc/2c1a0e?text=Menu'}" alt="${m.name}"/>
-          <div class="menu-card-body">
-            <h3>${m.name}</h3>
-            <div class="price">Rp ${m.price.toLocaleString('id-ID')}</div>
-            <span class="stock-badge ${sc}">${st}</span>
-            <div class="menu-card-actions">
-              <button class="btn-sm btn-primary" onclick="editMenu(${m.id},'${m.name}',${m.price},${m.stock})">✏️ Edit</button>
+    <table class="menu-table">
+      <thead><tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody>
+        ${menus.map(m => {
+          const sc = m.stock <= 0 ? 'stock-empty' : m.stock <= 3 ? 'stock-low' : 'stock-ok';
+          const st = m.stock <= 0 ? 'Habis' : m.stock <= 3 ? `Sisa ${m.stock}` : `${m.stock}`;
+          return `<tr>
+            <td><img src="${m.image_url || 'https://placehold.co/48x48/e0d6cc/2c1a0e?text=☕'}" class="img-preview"/></td>
+            <td><strong>${m.name}</strong>${m.options && m.options.length > 0 ? `<br><span style="font-size:11px;color:#888">${m.options.join(', ')}</span>` : ''}</td>
+            <td>${m.category}</td>
+            <td>Rp ${m.price.toLocaleString('id-ID')}</td>
+            <td><span class="stock-badge ${sc}">${st}</span></td>
+            <td><span class="badge ${m.available ? 'badge-done' : 'badge-rejected'}">${m.available ? 'Aktif' : 'Nonaktif'}</span></td>
+            <td>
+              <button class="btn-sm btn-primary" onclick="editMenu(${m.id},'${m.name}',${m.price},${m.stock})">✏️</button>
+              <button class="btn-sm btn-warning" onclick="updateStock(${m.id},'${m.name}',${m.stock})">📦</button>
               <button class="btn-sm btn-danger" onclick="deleteMenu(${m.id})">🗑️</button>
-            </div>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>`;
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+}
+
+function previewImg(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const preview = document.getElementById('m-img-preview');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function convertToWebP(file) {
+  return new Promise(resolve => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      canvas.getContext('2d').drawImage(img, 0, 0);
+      canvas.toBlob(blob => resolve(blob), 'image/webp', 0.8);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
 }
 
 async function addMenu() {
@@ -249,10 +382,20 @@ async function addMenu() {
   const price = parseInt(document.getElementById('m-price').value);
   const stock = parseInt(document.getElementById('m-stock').value) || 0;
   const opts = document.getElementById('m-opts').value.trim();
-  const img = document.getElementById('m-img').value.trim();
+  const fileInput = document.getElementById('m-img-file');
   if (!name || !price) { alert('Nama dan harga wajib diisi!'); return; }
   const options = opts ? opts.split(',').map(o => o.trim()) : [];
-  await db.from('menus').insert({ name, category: cat, price, stock, options, image_url: img||null });
+  let imageUrl = null;
+  if (fileInput.files[0]) {
+    const webpBlob = await convertToWebP(fileInput.files[0]);
+    const fileName = `${Date.now()}.webp`;
+    const { data: uploaded } = await db.storage.from(BUCKET).upload(fileName, webpBlob, { contentType: 'image/webp' });
+    if (uploaded) {
+      const { data: urlData } = db.storage.from(BUCKET).getPublicUrl(fileName);
+      imageUrl = urlData.publicUrl;
+    }
+  }
+  await db.from('menus').insert({ name, category: cat, price, stock, options, image_url: imageUrl });
   renderMenu();
 }
 
@@ -266,12 +409,22 @@ async function editMenu(id, name, price, stock) {
   renderMenu();
 }
 
+async function updateStock(id, name, currentStock) {
+  const action = prompt(`Stok "${name}" saat ini: ${currentStock}\n\nMasukkan jumlah stok baru:`);
+  if (action === null) return;
+  const newStock = parseInt(action);
+  if (isNaN(newStock)) { alert('Masukkan angka yang valid!'); return; }
+  await db.from('menus').update({ stock: newStock, available: newStock > 0 }).eq('id', id);
+  renderMenu();
+}
+
 async function deleteMenu(id) {
   if (!confirm('Yakin hapus menu ini?')) return;
   await db.from('menus').delete().eq('id', id);
   renderMenu();
 }
 
+// PROMO
 async function renderPromo() {
   const content = document.getElementById('main-content');
   const { data: promos } = await db.from('promos').select('*').order('created_at', { ascending: false });
@@ -333,14 +486,15 @@ async function deletePromo(id) {
   renderPromo();
 }
 
+// QR
 function renderQR() {
   const content = document.getElementById('main-content');
   content.innerHTML = `
     <div class="section-title">📲 Generator QR Meja</div>
     <div class="card">
       <div class="form-row">
-        <div class="form-group"><label>Jumlah Meja</label><input id="qr-count" type="number" placeholder="10" value="5"/></div>
-        <div class="form-group"><label>Prefix Nama Meja</label><input id="qr-prefix" placeholder="Meja" value="Meja"/></div>
+        <div class="form-group"><label>Jumlah Meja</label><input id="qr-count" type="number" value="5"/></div>
+        <div class="form-group"><label>Prefix Nama Meja</label><input id="qr-prefix" value="Meja"/></div>
       </div>
       <button class="btn btn-primary" onclick="generateQR()">🔄 Generate QR</button>
     </div>
@@ -364,36 +518,31 @@ function generateQR() {
   }
 }
 
+// LAPORAN
 async function renderLaporan() {
   const content = document.getElementById('main-content');
   content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat laporan...</p></div>';
-  const today = new Date();
-  today.setHours(0,0,0,0);
-  const { data: orders } = await db.from('orders').select('*').eq('status','done').gte('created_at', today.toISOString());
+  const today = new Date(); today.setHours(0,0,0,0);
+  const { data: todayOrders } = await db.from('orders').select('*').eq('status','done').gte('created_at', today.toISOString());
   const { data: allOrders } = await db.from('orders').select('*').eq('status','done');
-
-  const todayTotal = orders ? orders.reduce((s,o) => s+o.total, 0) : 0;
+  const todayTotal = todayOrders ? todayOrders.reduce((s,o) => s+o.total, 0) : 0;
   const allTotal = allOrders ? allOrders.reduce((s,o) => s+o.total, 0) : 0;
-
   const itemCount = {};
   if (allOrders) allOrders.forEach(o => o.items.forEach(i => {
     const key = i.name + (i.option ? ` (${i.option})` : '');
     itemCount[key] = (itemCount[key] || 0) + i.qty;
   }));
   const topItems = Object.entries(itemCount).sort((a,b) => b[1]-a[1]).slice(0,5);
-
   const csvRows = allOrders ? allOrders.map(o =>
-    o.items.map(i => `${o.trx_id},${o.table_id},${new Date(o.created_at).toLocaleString('id-ID')},${i.name},${i.option||''},${i.qty},${i.price},${i.price*i.qty},${o.payment_method||''}`).join('\n')
+    o.items.map(i => `${o.trx_id},${o.table_id},"${new Date(o.created_at).toLocaleString('id-ID')}","${i.name}",${i.option||''},${i.qty},${i.price},${i.price*i.qty},${o.payment_method||''}`).join('\n')
   ).join('\n') : '';
-  const csvHeader = 'TRX ID,Meja,Waktu,Item,Opsi,Qty,Harga,Subtotal,Pembayaran\n';
-  const csvBlob = new Blob([csvHeader+csvRows], {type:'text/csv'});
+  const csvBlob = new Blob(['TRX ID,Meja,Waktu,Item,Opsi,Qty,Harga,Subtotal,Pembayaran\n'+csvRows], {type:'text/csv'});
   const csvUrl = URL.createObjectURL(csvBlob);
-
   content.innerHTML = `
     <div class="section-title">📊 Laporan</div>
     <div class="stat-grid">
       <div class="stat-card"><div class="val">Rp ${todayTotal.toLocaleString('id-ID')}</div><div class="lbl">Pemasukan Hari Ini</div></div>
-      <div class="stat-card"><div class="val">${orders ? orders.length : 0}</div><div class="lbl">Order Hari Ini</div></div>
+      <div class="stat-card"><div class="val">${todayOrders ? todayOrders.length : 0}</div><div class="lbl">Order Hari Ini</div></div>
       <div class="stat-card"><div class="val">Rp ${allTotal.toLocaleString('id-ID')}</div><div class="lbl">Total Semua Waktu</div></div>
       <div class="stat-card"><div class="val">${allOrders ? allOrders.length : 0}</div><div class="lbl">Total Order</div></div>
     </div>
@@ -404,7 +553,7 @@ async function renderLaporan() {
           <span>${i+1}. ${item[0]}</span><span style="font-weight:700;color:#b5541c">${item[1]}x terjual</span>
         </div>`).join('')}
     </div>
-    <a href="${csvUrl}" download="laporan-brewtiful.csv" class="btn btn-primary" style="display:inline-block;margin-top:12px;text-decoration:none">⬇️ Export CSV</a>`;
+    <a href="${csvUrl}" download="laporan-brewtiful.csv" class="btn btn-primary" style="display:inline-block;margin-top:4px;text-decoration:none">⬇️ Export CSV</a>`;
 }
 </script>
 </body>
