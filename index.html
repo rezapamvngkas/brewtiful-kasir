@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brewtiful Days - Kasir</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: sans-serif; background: #f5f0eb; color: #2c1a0e; }
+
+    /* LOGIN */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .login-box { background: #fff; border-radius: 16px; padding: 32px; width: 320px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; }
+    .login-box h1 { font-size: 22px; margin-bottom: 4px; }
+    .login-box p { font-size: 13px; color: #888; margin-bottom: 24px; }
+    .login-box input { width: 100%; padding: 12px; border: 1px solid #e0d6cc; border-radius: 10px; font-size: 14px; margin-bottom: 12px; }
+    .login-box button { width: 100%; padding: 13px; background: #2c1a0e; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .login-error { color: #c0392b; font-size: 13px; margin-top: 8px; }
+
+    /* APP */
+    .app { display: none; }
+    .topbar { background: #2c1a0e; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { font-size: 18px; }
+    .topbar span { font-size: 12px; opacity: 0.7; }
+    .btn-logout { background: none; border: 1px solid #fff; color: #fff; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+    .tabs { display: flex; background: #fff; border-bottom: 2px solid #e0d6cc; overflow-x: auto; }
+    .tab { padding: 14px 20px; font-size: 14px; cursor: pointer; white-space: nowrap; color: #888; }
+    .tab.active { color: #2c1a0e; font-weight: 700; border-bottom: 3px solid #2c1a0e; }
+    .content { padding: 16px; max-width: 900px; margin: 0 auto; }
+
+    /* CARDS */
+    .card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .card-sub { font-size: 12px; color: #888; margin-top: 2px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .badge-pending { background: #fff3cd; color: #856404; }
+    .badge-waiting { background: #cce5ff; color: #004085; }
+    .badge-done { background: #d4edda; color: #155724; }
+    .badge-rejected { background: #f8d7da; color: #721c24; }
+    .item-list { font-size: 13px; color: #555; margin-bottom: 10px; line-height: 1.8; }
+    .card-footer { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-approve { background: #2c1a0e; color: #fff; }
+    .btn-reject { background: #f8d7da; color: #721c24; }
+    .btn-primary { background: #2c1a0e; color: #fff; }
+    .btn-danger { background: #f8d7da; color: #721c24; }
+    .total-text { font-size: 14px; font-weight: 700; color: #b5541c; margin-bottom: 10px; }
+    .pay-method { font-size: 12px; color: #555; margin-bottom: 8px; }
+
+    /* MENU MANAGEMENT */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .menu-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .menu-card img { width: 100%; height: 100px; object-fit: cover; }
+    .menu-card-body { padding: 10px; }
+    .menu-card-body h3 { font-size: 13px; font-weight: 700; }
+    .menu-card-body .price { color: #b5541c; font-weight: 700; font-size: 13px; margin-top: 2px; }
+    .menu-card-body .stock { font-size: 12px; color: #888; margin-top: 2px; }
+    .menu-card-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .btn-sm { padding: 5px 10px; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .stock-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; margin-top: 4px; }
+    .stock-ok { background: #d4edda; color: #155724; }
+    .stock-low { background: #fff3cd; color: #856404; }
+    .stock-empty { background: #f8d7da; color: #721c24; }
+
+    /* FORM */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #e0d6cc; border-radius: 10px; font-size: 13px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; margin-top: 8px; }
+    .divider { border: none; border-top: 1px solid #e0d6cc; margin: 20px 0; }
+
+    /* PROMO */
+    .promo-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
+    .promo-code { font-size: 16px; font-weight: 700; font-family: monospace; background: #f5f0eb; padding: 4px 10px; border-radius: 8px; }
+    .promo-info { font-size: 12px; color: #888; margin-top: 4px; }
+
+    .empty { text-align: center; padding: 40px; color: #aaa; }
+    .empty .icon { font-size: 40px; margin-bottom: 10px; }
+    .notify { background: #d4edda; color: #155724; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; display: none; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="login-wrap">
+  <div class="login-box">
+    <h1>☕ Brewtiful Days</h1>
+    <p>Dashboard Kasir</p>
+    <input type="text" id="inp-user" placeholder="Username"/>
+    <input type="password" id="inp-pass" placeholder="Password"/>
+    <button onclick="doLogin()">Masuk</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+  <div class="topbar">
+    <div>
+      <h1>☕ Brewtiful Days</h1>
+      <span id="kasir-nama">Kasir</span>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">Keluar</button>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('orders')" id="tab-orders">📋 Orders</div>
+    <div class="tab" onclick="switchTab('menu')" id="tab-menu">🍽️ Menu</div>
+    <div class="tab" onclick="switchTab('promo')" id="tab-promo">🎁 Promo</div>
+  </div>
+  <div class="content" id="main-content"></div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://uscnmensxkqbvfswdloa.supabase.co';
+const SUPABASE_KEY = 'sb_secret_76IAoW3qOZAqv2uEeSihZg_-XKAS2GK';
+const BOT_TOKEN = '8677216026:AAFlNWFtJMdXAw2BQMk08Tl2Z1k3V6gvFuU';
+
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let kasirData = null;
+let currentTab = 'orders';
+let ordersChannel = null;
+
+// LOGIN
+async function doLogin() {
+  const user = document.getElementById('inp-user').value.trim();
+  const pass = document.getElementById('inp-pass').value.trim();
+  const { data, error } = await db.from('kasir').select('*').eq('username', user).eq('password', pass).single();
+  if (error || !data) {
+    document.getElementById('login-error').textContent = 'Username atau password salah.';
+    return;
+  }
+  kasirData = data;
+  document.getElementById('login-wrap').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('kasir-nama').textContent = data.nama || data.username;
+  switchTab('orders');
+  subscribeOrders();
+}
+
+function doLogout() {
+  kasirData = null;
+  if (ordersChannel) db.removeChannel(ordersChannel);
+  document.getElementById('login-wrap').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+
+// REALTIME ORDERS
+function subscribeOrders() {
+  ordersChannel = db.channel('orders-changes')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {
+      if (currentTab === 'orders') renderOrders();
+    }).subscribe();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'orders') renderOrders();
+  else if (tab === 'menu') renderMenu();
+  else if (tab === 'promo') renderPromo();
+}
+
+// ORDERS
+async function renderOrders() {
+  const content = document.getElementById('main-content');
+  content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat orders...</p></div>';
+  const { data: orders } = await db.from('orders').select('*').in('status', ['pending','waiting_approval','waiting_payment']).order('created_at', { ascending: false });
+  if (!orders || orders.length === 0) {
+    content.innerHTML = '<div class="empty"><div class="icon">✅</div><p>Tidak ada order masuk.</p></div>';
+    return;
+  }
+  content.innerHTML = `<div class="section-title">📋 Order Masuk (${orders.length})</div>` + orders.map(o => {
+    const items = o.items.map(i => `${i.qty}x ${i.name}${i.option ? ' ('+i.option+')' : ''} — Rp ${(i.price*i.qty).toLocaleString('id-ID')}`).join('<br>');
+    const badgeClass = o.status === 'pending' ? 'badge-pending' : o.status === 'waiting_approval' ? 'badge-waiting' : 'badge-waiting';
+    const badgeText = o.status === 'pending' ? 'Pending' : o.status === 'waiting_approval' ? 'Tunggu Kasir' : 'Tunggu Bayar QRIS';
+    return `
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🪑 ${o.table_id}</div>
+            <div class="card-sub">${o.trx_id} · ${new Date(o.created_at).toLocaleString('id-ID')}</div>
+          </div>
+          <span class="badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <div class="item-list">${items}</div>
+        <div class="total-text">Total: Rp ${o.total.toLocaleString('id-ID')}</div>
+        <div class="pay-method">💳 ${o.payment_method || 'Belum dipilih'}</div>
+        <div class="card-footer">
+          <button class="btn btn-approve" onclick="approveOrder('${o.id}', '${o.trx_id}', '${o.chat_id}', '${o.payment_method}', ${o.total})">✅ Approve</button>
+          <button class="btn btn-reject" onclick="rejectOrder('${o.id}', '${o.trx_id}', '${o.chat_id}')">❌ Reject</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function approveOrder(id, trxId, chatId, payMethod, total) {
+  await db.from('orders').update({ status: 'done' }).eq('id', id);
+  const nota = `\`\`\`
+┌──────────────────────────────┐
+      ☕ BREWTIFUL DAYS        
+      @BrewtifulDaysBot        
+└──────────────────────────────┘
+📋 ${trxId}
+🕐 ${new Date().toLocaleString('id-ID')}
+──────────────────────────────
+💳 Pembayaran : ${payMethod || 'Cash'}
+✅ LUNAS
+──────────────────────────────
+TOTAL   Rp ${Number(total).toLocaleString('id-ID')}
+──────────────────────────────
+📶 Free WiFi
+   Password: BrewtifulDays123
+
+     Terima kasih! 🙏
+\`\`\``;
+  await sendToBot(chatId, nota);
+  renderOrders();
+}
+
+async function rejectOrder(id, trxId, chatId) {
+  await db.from('orders').update({ status: 'rejected' }).eq('id', id);
+  await sendToBot(chatId, `❌ Maaf, pesanan *${trxId}* tidak dapat diproses. Silakan hubungi kasir. 🙏`);
+  renderOrders();
+}
+
+async function sendToBot(chatId, text) {
+  await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'Markdown' })
+  });
+}
+
+// MENU
+async function renderMenu() {
+  const content = document.getElementById('main-content');
+  content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat menu...</p></div>';
+  const { data: menus } = await db.from('menus').select('*').order('category');
+  content.innerHTML = `
+    <div class="section-title">➕ Tambah Menu Baru</div>
+    <div class="card">
+      <div class="form-row">
+        <div class="form-group"><label>Nama Menu</label><input id="m-name" placeholder="Es Kopi Susu"/></div>
+        <div class="form-group"><label>Kategori</label>
+          <select id="m-cat"><option value="food">Food</option><option value="drinks">Drinks</option><option value="snacks">Snacks</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Harga (Rp)</label><input id="m-price" type="number" placeholder="25000"/></div>
+        <div class="form-group"><label>Stok</label><input id="m-stock" type="number" placeholder="10"/></div>
+      </div>
+      <div class="form-group"><label>Opsi (pisah koma, misal: Hot,Ice)</label><input id="m-opts" placeholder="Hot,Ice"/></div>
+      <div class="form-group"><label>URL Gambar</label><input id="m-img" placeholder="https://..."/></div>
+      <button class="btn btn-primary" onclick="addMenu()">➕ Tambah Menu</button>
+    </div>
+    <hr class="divider"/>
+    <div class="section-title">🍽️ Daftar Menu (${menus.length})</div>
+    <div class="menu-grid">
+      ${menus.map(m => {
+        const stockBadge = m.stock <= 0 ? 'stock-empty' : m.stock <= 3 ? 'stock-low' : 'stock-ok';
+        const stockText = m.stock <= 0 ? 'Habis' : m.stock <= 3 ? `Sisa ${m.stock}` : `Stok: ${m.stock}`;
+        return `
+          <div class="menu-card">
+            <img src="${m.image_url || 'https://placehold.co/300x200/e0d6cc/2c1a0e?text=No+Image'}" alt="${m.name}"/>
+            <div class="menu-card-body">
+              <h3>${m.name}</h3>
+              <div class="price">Rp ${m.price.toLocaleString('id-ID')}</div>
+              <span class="stock-badge ${stockBadge}">${stockText}</span>
+              <div class="menu-card-actions">
+                <button class="btn-sm btn-primary" onclick="editMenu(${m.id}, '${m.name}', ${m.price}, ${m.stock})">✏️ Edit</button>
+                <button class="btn-sm btn-danger" onclick="deleteMenu(${m.id})">🗑️</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+async function addMenu() {
+  const name = document.getElementById('m-name').value.trim();
+  const cat = document.getElementById('m-cat').value;
+  const price = parseInt(document.getElementById('m-price').value);
+  const stock = parseInt(document.getElementById('m-stock').value);
+  const opts = document.getElementById('m-opts').value.trim();
+  const img = document.getElementById('m-img').value.trim();
+  if (!name || !price) { alert('Nama dan harga wajib diisi!'); return; }
+  const options = opts ? opts.split(',').map(o => o.trim()) : [];
+  await db.from('menus').insert({ name, category: cat, price, stock: stock||0, options, image_url: img||null });
+  renderMenu();
+}
+
+async function editMenu(id, name, price, stock) {
+  const newName = prompt('Nama menu:', name);
+  if (!newName) return;
+  const newPrice = prompt('Harga:', price);
+  if (!newPrice) return;
+  const newStock = prompt('Stok:', stock);
+  await db.from('menus').update({ name: newName, price: parseInt(newPrice), stock: parseInt(newStock||0) }).eq('id', id);
+  renderMenu();
+}
+
+async function deleteMenu(id) {
+  if (!confirm('Yakin hapus menu ini?')) return;
+  await db.from('menus').delete().eq('id', id);
+  renderMenu();
+}
+
+// PROMO
+async function renderPromo() {
+  const content = document.getElementById('main-content');
+  const { data: promos } = await db.from('promos').select('*').order('created_at', { ascending: false });
+  content.innerHTML = `
+    <div class="section-title">➕ Buat Promo Baru</div>
+    <div class="card">
+      <div class="form-row">
+        <div class="form-group"><label>Kode Promo</label><input id="p-code" placeholder="BREW10" style="text-transform:uppercase"/></div>
+        <div class="form-group"><label>Tipe Diskon</label>
+          <select id="p-type"><option value="percent">Persen (%)</option><option value="fixed">Nominal (Rp)</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Nilai Diskon</label><input id="p-val" type="number" placeholder="10"/></div>
+        <div class="form-group"><label>Minimum Order (Rp)</label><input id="p-min" type="number" placeholder="0"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Maks. Penggunaan</label><input id="p-max" type="number" placeholder="100"/></div>
+        <div class="form-group"><label>Expired (opsional)</label><input id="p-exp" type="datetime-local"/></div>
+      </div>
+      <button class="btn btn-primary" onclick="addPromo()">➕ Buat Promo</button>
+    </div>
+    <hr class="divider"/>
+    <div class="section-title">🎁 Daftar Promo</div>
+    ${!promos || promos.length === 0 ? '<div class="empty"><div class="icon">🎁</div><p>Belum ada promo.</p></div>' :
+      promos.map(p => `
+        <div class="promo-card">
+          <div>
+            <span class="promo-code">${p.code}</span>
+            <div class="promo-info">
+              Diskon: ${p.discount_type === 'percent' ? p.discount_value+'%' : 'Rp '+p.discount_value.toLocaleString('id-ID')}
+              · Min. order: Rp ${p.min_order.toLocaleString('id-ID')}
+              · Dipakai: ${p.used_count}/${p.max_uses}
+              ${p.expired_at ? '· Exp: '+new Date(p.expired_at).toLocaleDateString('id-ID') : ''}
+            </div>
+            <span class="badge ${p.active ? 'badge-done' : 'badge-rejected'}">${p.active ? 'Aktif' : 'Nonaktif'}</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn-sm ${p.active ? 'btn-danger' : 'btn-primary'}" onclick="togglePromo(${p.id}, ${p.active})">${p.active ? 'Nonaktifkan' : 'Aktifkan'}</button>
+            <button class="btn-sm btn-danger" onclick="deletePromo(${p.id})">🗑️</button>
+          </div>
+        </div>`).join('')}`;
+}
+
+async function addPromo() {
+  const code = document.getElementById('p-code').value.trim().toUpperCase();
+  const type = document.getElementById('p-type').value;
+  const val = parseInt(document.getElementById('p-val').value);
+  const min = parseInt(document.getElementById('p-min').value) || 0;
+  const max = parseInt(document.getElementById('p-max').value) || 100;
+  const exp = document.getElementById('p-exp').value;
+  if (!code || !val) { alert('Kode dan nilai diskon wajib diisi!'); return; }
+  await db.from('promos').insert({ code, discount_type: type, discount_value: val, min_order: min, max_uses: max, expired_at: exp||null });
+  renderPromo();
+}
+
+async function togglePromo(id, active) {
+  await db.from('promos').update({ active: !active }).eq('id', id);
+  renderPromo();
+}
+
+async function deletePromo(id) {
+  if (!confirm('Yakin hapus promo ini?')) return;
+  await db.from('promos').delete().eq('id', id);
+  renderPromo();
+}
+</script>
+</body>
+</html>
