@@ -232,9 +232,13 @@ async function renderOrders() {
 }
 
 async function approveOrder(id, trxId, chatId, payMethod, total, items, tableId, discount, promoCode) {
+  const { data: settingsData } = await db.from('settings').select('*');
+  const s = {};
+  if (settingsData) settingsData.forEach(r => s[r.key] = r.value);
   await db.from('orders').update({ status: 'done' }).eq('id', id);
   const discountLine = discount > 0 ? `\nDiskon ${promoCode ? '('+promoCode+')' : ''}: -Rp ${Number(discount).toLocaleString('id-ID')}` : '';
-  const nota = `\`\`\`\n┌──────────────────────────────┐\n      ☕ BREWTIFUL DAYS        \n      @BrewtifulDaysBot        \n└──────────────────────────────┘\n📋 ${trxId}\n🕐 ${new Date().toLocaleString('id-ID')}\n──────────────────────────────\n💳 Pembayaran : ${payMethod||'Cash'}\n✅ LUNAS${discountLine}\n──────────────────────────────\nTOTAL   Rp ${Number(total).toLocaleString('id-ID')}\n──────────────────────────────\n📶 Free WiFi\n   Password: BrewtifulDays123\n\n     Terima kasih! 🙏\n\`\`\``;
+  const subtotal = Number(total) + Number(discount||0);
+  const nota = `\`\`\`\nInvoice\n================================\n        ${s.shop_name||'Cafe'}\n     ${s.shop_ig||''}\n  ${s.shop_address||''}\n  WA: ${s.shop_wa||''}\n================================\nNo    : ${trxId}\nMeja  : ${tableId}\nWaktu : ${new Date().toLocaleTimeString('id-ID')}\n--------------------------------\nSubtotal       : Rp ${subtotal.toLocaleString('id-ID')}${discountLine}\nTotal          : Rp ${Number(total).toLocaleString('id-ID')}\n Pembayaran  : ${payMethod||'Cash'} LUNAS\n================================\n  Free WiFi : ${s.wifi_pass||''}\n\n${s.footer_note||'Terima kasih!'}\n================================\`\`\``;
   await sendToBot(chatId, nota);
   if (promoCode) {
     const { data: promo } = await db.from('promos').select('used_count').eq('code', promoCode).single();
