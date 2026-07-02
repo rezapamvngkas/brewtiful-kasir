@@ -133,6 +133,7 @@
     <div class="tab" onclick="switchTab('promo')" id="tab-promo">🎁 Promo</div>
     <div class="tab" onclick="switchTab('qr')" id="tab-qr">📲 QR Meja</div>
     <div class="tab" onclick="switchTab('laporan')" id="tab-laporan">📊 Laporan</div>
+    <div class="tab" onclick="switchTab('settings')" id="tab-settings">⚙️ Settings</div>
   </div>
   <div class="content" id="main-content"></div>
 </div>
@@ -200,6 +201,7 @@ function switchTab(tab) {
   else if (tab === 'promo') renderPromo();
   else if (tab === 'qr') renderQR();
   else if (tab === 'laporan') renderLaporan();
+  else if (tab === 'settings') renderSettings();
 }
 
 // ORDERS
@@ -526,6 +528,43 @@ function generateQR() {
 }
 
 // LAPORAN
+
+async function renderSettings() {
+  const content = document.getElementById('main-content');
+  content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat...</p></div>';
+  const { data } = await db.from('settings').select('*');
+  const s = {};
+  if (data) data.forEach(row => s[row.key] = row.value);
+  content.innerHTML = `
+    <div class="section-title">⚙️ Pengaturan Cafe</div>
+    <div class="card">
+      <div class="form-group"><label>Nama Cafe</label><input id="s-name" value="${s.shop_name||''}"/></div>
+      <div class="form-group"><label>Alamat</label><input id="s-address" value="${s.shop_address||''}"/></div>
+      <div class="form-group"><label>Nomor WhatsApp</label><input id="s-wa" value="${s.shop_wa||''}"/></div>
+      <div class="form-group"><label>Instagram</label><input id="s-ig" value="${s.shop_ig||''}"/></div>
+      <div class="form-group"><label>Password WiFi</label><input id="s-wifi" value="${s.wifi_pass||''}"/></div>
+      <div class="form-group"><label>Pesan Footer Nota</label><input id="s-footer" value="${s.footer_note||''}"/></div>
+      <div class="form-group"><label>URL Gambar QRIS</label><input id="s-qris" value="${s.qris_url||''}"/></div>
+      <button class="btn btn-primary" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+    </div>`;
+}
+
+async function saveSettings() {
+  const fields = {
+    shop_name: document.getElementById('s-name').value,
+    shop_address: document.getElementById('s-address').value,
+    shop_wa: document.getElementById('s-wa').value,
+    shop_ig: document.getElementById('s-ig').value,
+    wifi_pass: document.getElementById('s-wifi').value,
+    footer_note: document.getElementById('s-footer').value,
+    qris_url: document.getElementById('s-qris').value,
+  };
+  for (const [key, value] of Object.entries(fields)) {
+    await db.from('settings').update({ value, updated_at: new Date() }).eq('key', key);
+  }
+  alert('✅ Pengaturan berhasil disimpan!');
+}
+
 async function renderLaporan() {
   const content = document.getElementById('main-content');
   content.innerHTML = '<div class="empty"><div class="icon">⏳</div><p>Memuat laporan...</p></div>';
