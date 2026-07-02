@@ -218,6 +218,7 @@ async function renderOrders() {
         <span class="badge ${badgeClass}">${badgeText}</span>
       </div>
       <div class="item-list">${items}</div>
+      <div class="item-list" style="color:#888;font-size:12px">💰 Subtotal: Rp ${(o.total+(o.discount||0)).toLocaleString('id-ID')}${o.discount > 0 ? '<br>🎁 Diskon ('+o.promo_code+'): -Rp '+o.discount.toLocaleString('id-ID') : ''}</div>
       <div class="total-text">Total: Rp ${o.total.toLocaleString('id-ID')}</div>
       <div class="pay-method">💳 ${o.payment_method || 'Belum dipilih'}</div>
       <div class="card-footer">
